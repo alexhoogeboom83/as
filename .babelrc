@@ -1,0 +1,20 @@
+{
+  "presets": [
+    ["@babel/env", {
+      "useBuiltIns": false,
+      "targets": { "esmodules": true },
+      "bugfixes": true,
+      "exclude": [
+        "@babel/plugin-transform-regenerator",
+        "@babel/plugin-transform-spread"
+      ]
+    }],
+    "@babel/react"
+  ],
+  "plugins": [
+    ["@babel/plugin-transform-runtime", {
+      "corejs": false,
+      "regenerator": false
+    }]
+  ]
+}

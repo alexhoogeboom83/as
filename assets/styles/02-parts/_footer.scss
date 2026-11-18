@@ -1,0 +1,54 @@
+@use "../01-common/mixins";
+
+footer.wp-block-template-part {
+  position: relative;
+
+  .closure {
+    border-top: solid 1px var(--wp--preset--color--contrast);
+  }
+
+  nav.wp-block-navigation {
+    ul {
+      li {
+        a.wp-block-navigation-item__content {
+          &:hover {
+            color: var(--wp--preset--color--primary);
+          }
+        }
+      }
+    }
+  }
+}
+
+@include mixins.media(tablet-only) {
+  footer.wp-block-template-part {
+    p.has-colossal-font-size {
+      margin-bottom: var(--wp--preset--spacing--xs) !important;
+    }
+
+    .footer-info {
+      gap: var(--wp--preset--spacing--l);
+
+      p.has-huge-font-size,
+      p.has-colossal-font-size {
+        padding-left: 0 !important;
+      }
+
+      .wp-block-column {
+        .wp-block-buttons,
+        ul.wp-block-list {
+          justify-content: flex-start;
+        }
+
+        .wp-block-group {
+          padding-right: 0 !important;
+
+          ul.wp-block-list {
+            flex-direction: column;
+            gap: 5px;
+          }
+        }
+      }
+    }
+  }
+}

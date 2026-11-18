@@ -1,0 +1,10 @@
+figure.wp-block-image.is-style-seperator {
+  > img {
+    opacity: 1;
+  }
+
+  &::before,
+  &::after {
+    transform: scaleX(1) !important;
+  }
+}

@@ -1,0 +1,124 @@
+@use '../01-common/mixins';
+
+.post-type-archive,
+.tax-specialisaties,
+.tax-organisatietype,
+.blog,
+.archive,
+.keurmerkhouder-tax-overview {
+  .keurmerkhouders-archive__layout {
+    align-items: flex-start !important;
+
+    .wp-block-columns {
+      height: initial;
+    }
+  }
+
+  .wp-block-term-description {
+    p {
+      margin-block-start: 24px;
+    }
+  }
+}
+
+.single-keurmerkhouder {
+  .keurmerkhouder-details {
+    p {
+      margin: 0;
+    }
+
+    .keurmerkhouder-details__website {
+      padding-top: var(--wp--preset--spacing--m) !important;
+
+      .wp-block-button {
+        a.wp-block-button__link {
+          align-items: center;
+
+          &::after {
+            background: var(--wp--custom--images--pijlgroot) no-repeat;
+            content: "";
+            display: block;
+            height: 15px;
+            width: 16px;
+          }
+        }
+      }
+    }
+  }
+
+  figure.wp-block-post-featured-image {
+    margin: 0;
+    margin-top: var(--wp--preset--spacing--m);
+  }
+
+  .taxonomy-specialisaties {
+    background-color: var(--wp--preset--color--novenair);
+    border-radius: 35px;
+    width: fit-content;
+    padding: var(--wp--preset--spacing--xxs) var(--wp--preset--spacing--s);
+
+    .wp-block-post-terms__prefix {
+      font-weight: 600;
+    }
+
+    a {
+      font-weight: 400;
+
+      &:hover {
+        color: var(--wp--preset--color--tertiary);
+      }
+    }
+  }
+
+  .taxonomy-organisatietype {
+    .wp-block-post-terms__prefix {
+      font-weight: 600;
+    }
+
+    a {
+      font-weight: 400;
+
+      &:hover {
+        color: var(--wp--preset--color--secondary);
+      }
+    }
+  }
+}
+
+/* Organisatietype post-terms: inline labels (WP adds separators) */
+.wp-block-post-terms.taxonomy-organisatietype {
+  margin: 0;
+  padding: 0;
+
+  .cat-name {
+    color: inherit;
+  }
+}
+
+.keurmerkhouder-tax-overview {
+  .keurmerkhouder-tax-overview__list {
+    list-style: none;
+    margin: var(--wp--preset--spacing--m) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--wp--preset--spacing--s);
+  }
+
+  .keurmerkhouder-tax-overview__item {
+    margin: 0;
+  }
+
+  .keurmerkhouder-tax-overview__link {
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .keurmerkhouder-tax-overview__count {
+    font-weight: 400;
+    opacity: 0.75;
+  }
+
+  .keurmerkhouder-tax-overview__description {
+    margin: 0.25em 0 0;
+  }
+}

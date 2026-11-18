@@ -1,0 +1,60 @@
+@use "../../01-common/mixins";
+
+.rank-math-block {
+  .rank-math-list {
+    .rank-math-list-item {
+      margin-bottom: 1em;
+      margin-top: 1em;
+      border-bottom: 1px solid var(--wp--preset--color--secondary);
+
+      .rank-math-question {
+        cursor: pointer;
+        position: relative;
+        display: block;
+        font-weight: 500;
+        font-size: var(--wp--preset--font-size--large);
+        border: 0;
+        background: transparent;
+        width: 100%;
+        text-align: left;
+        padding-right: var(--wp--preset--spacing--l);
+  
+        &::after {
+          position: absolute;
+          right: 5px;
+          top: 5px;
+          content: "\2715";
+          transform: rotate(-45deg);
+          transition: all 150ms ease-in-out;
+          font-size: var(--wp--preset--font-size--medium);
+        }
+
+        &.collapse {
+          &::after {
+            transform: rotate(0deg);
+          }
+        }
+
+        &:hover,
+        &:focus-visible {
+          color: var(--wp--preset--color--primary);
+        }
+
+        &:focus-visible {
+          outline: 3px solid var(--wp--preset--color--primary);
+          outline-offset: 3px;
+        }
+      }
+
+      &:last-child {
+        border-bottom: 0;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rank-math-block .rank-math-list .rank-math-list-item .rank-math-question::after {
+    transition: none;
+  }
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="44px" height="43px" viewBox="0 0 44 43" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>facebook</title>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="intercel-v1" transform="translate(-941, -5801)">
+            <g id="facebook" transform="translate(941, 5801)">
+                <rect id="Rectangle" x="0" y="0" width="44" height="43"></rect>
+                <ellipse id="Oval" stroke="#FFFFFF" stroke-width="2" cx="22" cy="21.5" rx="21" ry="20.5"></ellipse>
+                <path d="M23.3147057,34.2045455 L18.4372418,34.2045455 L18.4372418,22.9644904 L16,22.9644904 L16,19.0915445 L18.4372418,19.0915445 L18.4372418,16.7663584 C18.4372418,13.6069992 19.8127074,11.7272727 23.7230238,11.7272727 L26.9776468,11.7272727 L26.9776468,15.6016373 L24.9435074,15.6016373 C23.4212558,15.6016373 23.3206665,16.1428566 23.3206665,17.1529436 L23.3139606,19.0915445 L27,19.0915445 L26.5685836,22.9644904 L23.3139606,22.9644904 L23.3139606,34.2045455 L23.3147057,34.2045455 Z" id="Shape" fill="#FFFFFF"></path>
+            </g>
+        </g>
+    </g>
+</svg>

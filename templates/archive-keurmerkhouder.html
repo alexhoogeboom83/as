@@ -1,0 +1,55 @@
+<!-- wp:template-part {"slug":"header","theme":"as","tagName":"header","area":"header"} /-->
+
+<!-- wp:group {"tagName":"main","align":"full","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|l","bottom":"var:preset|spacing|l","left":"var:preset|spacing|s","right":"var:preset|spacing|s"}}},"className":"keurmerkhouders-archive","layout":{"type":"constrained"}} -->
+<main id="main-content" class="wp-block-group alignfull keurmerkhouders-archive" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--l);padding-right:var(--wp--preset--spacing--s);padding-bottom:var(--wp--preset--spacing--l);padding-left:var(--wp--preset--spacing--s)"><!-- wp:group {"align":"wide","style":{"spacing":{"margin":{"top":"0","bottom":"var:preset|spacing|m"}}},"layout":{"type":"constrained","justifyContent":"left"}} -->
+<div class="wp-block-group alignwide" style="margin-top:0;margin-bottom:var(--wp--preset--spacing--m)"><!-- wp:query-title {"type":"archive","level":1,"align":"wide"} /-->
+
+<!-- wp:paragraph {"align":"wide"} -->
+<p class="alignwide">Vind keurmerkhouders bij jou in de buurt. Filter op organisatietype, specialisatie of zoek op postcode/woonplaats met een kilometerbereik.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:columns {"align":"wide","className":"keurmerkhouders-archive__layout"} -->
+<div class="wp-block-columns alignwide keurmerkhouders-archive__layout"><!-- wp:column {"width":"30%","className":"keurmerkhouders-archive__filters"} -->
+<div class="wp-block-column keurmerkhouders-archive__filters" style="flex-basis:30%"><!-- wp:heading {"level":2,"fontSize":"large"} -->
+<h2 class="wp-block-heading has-large-font-size">Filters</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"fontSize":"small"} -->
+<p class="has-small-font-size">Koppel in FacetWP de facets <code>organisatietype</code>, <code>specialisaties</code> en eventueel <code>proximity</code>. Pas de shortcodes hieronder aan als je andere facet-namen gebruikt.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:shortcode -->
+[facetwp facet="organisatietype"]
+<!-- /wp:shortcode -->
+
+<!-- wp:shortcode -->
+[facetwp facet="specialisaties"]
+<!-- /wp:shortcode -->
+
+<!-- wp:shortcode -->
+[facetwp facet="proximity"]
+<!-- /wp:shortcode -->
+
+<!-- wp:shortcode -->
+[facetwp facet="reset"]
+<!-- /wp:shortcode --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"width":"70%","className":"keurmerkhouders-archive__results"} -->
+<div class="wp-block-column keurmerkhouders-archive__results" style="flex-basis:70%"><!-- wp:heading {"level":2,"fontSize":"large"} -->
+<h2 class="wp-block-heading has-large-font-size">Lijst</h2>
+<!-- /wp:heading -->
+
+<!-- wp:shortcode -->
+[keurmerkhouders_lijst]
+<!-- /wp:shortcode -->
+
+<!-- wp:shortcode -->
+[facetwp facet="pager"]
+<!-- /wp:shortcode --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","theme":"as","tagName":"footer","area":"footer"} /-->

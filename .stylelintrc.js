@@ -1,0 +1,46 @@
+module.exports = {
+  'extends': 'stylelint-config-standard',
+  'plugins': [
+    'stylelint-scss',
+  ],
+  'rules': {
+    'no-empty-source': null,
+    'media-query-no-invalid': null,
+    "selector-type-no-unknown": null,
+    'selector-class-pattern': null,
+    'custom-property-pattern': null,
+    'value-keyword-case': null,
+    'no-descending-specificity': null,
+    "no-invalid-double-slash-comments": null,
+    'at-rule-no-unknown': [
+      true,
+      {
+        'ignoreAtRules': [
+          'extend',
+          'at-root',
+          'debug',
+          'warn',
+          'error',
+          'if',
+          'else',
+          'for',
+          'each',
+          'while',
+          'mixin',
+          'include',
+          'content',
+          'return',
+          'function',
+          'tailwind',
+          'apply',
+          'responsive',
+          'variants',
+          'screen',
+          'use',  // Voeg 'use' toe om het te negeren
+        ],
+      },
+    ],
+    'scss/at-rule-no-unknown': true,
+    'import-notation': 'string',
+  },
+};

@@ -1,0 +1,116 @@
+@use "../../01-common/mixins";
+
+.wp-block-media-text {
+  gap: var(--wp--preset--spacing--xxl);
+
+  .wp-block-media-text__content {
+    padding: 0;
+  }
+
+  &.is-style-overlap {
+    gap: 0;
+
+    .wp-block-media-text__media {
+      position: relative;
+      z-index: 0;
+      bottom: calc(var(--wp--preset--spacing--l) * -1);
+      width: calc(100% + 51.6%);
+    }
+
+    .wp-block-media-text__content {
+      position: relative;
+      z-index: 1;
+
+      .wp-block-group {
+        position: relative;
+
+        &::after {
+          background: var(--wp--custom--images--rectangle) no-repeat;
+          content: "";
+          height: 90px;
+          width: 90px;
+          position: absolute;
+          bottom: calc(var(--wp--preset--spacing--s) * -1);
+          right: var(--wp--preset--spacing--s);
+        }
+
+        &.has-decenair-background-color {
+          &::after {
+            filter: brightness(0) saturate(100%) invert(76%) sepia(56%) saturate(2084%) hue-rotate(334deg) brightness(100%) contrast(92%);
+          }
+        }
+
+        &.has-novenair-background-color {
+          &::after {
+            filter: brightness(0) saturate(100%) invert(75%) sepia(59%) saturate(5122%) hue-rotate(305deg) brightness(93%) contrast(87%);
+          }
+        }
+      }
+    }
+
+    &.has-media-on-the-right {
+      .wp-block-media-text__media {
+        left: calc(51.6% * -1);
+      }
+
+      .wp-block-media-text__content {
+        .wp-block-group {
+          &::after {
+            left: var(--wp--preset--spacing--s);
+            top: calc(var(--wp--preset--spacing--s) * -1);
+            transform: rotate(180deg);
+          }
+        }
+      }
+    }
+  }
+
+  &.is-style-overlaptop {
+    gap: 0;
+
+    .wp-block-media-text__media {
+      position: relative;
+      z-index: 0;
+      top: calc(var(--wp--preset--spacing--l) * -1);
+      width: calc(100% + 51.6%);
+    }
+
+    .wp-block-media-text__content {
+      position: relative;
+      z-index: 1;
+
+      .wp-block-group {
+        position: relative;
+      }
+    }
+
+    &.has-media-on-the-right {
+      .wp-block-media-text__media {
+        left: calc(51.6% * -1);
+      }
+    }
+  }
+}
+
+@include mixins.media(tablet-only) {
+  .wp-block-media-text.is-stacked-on-mobile {
+    grid-template-columns: 100% !important;
+
+    .wp-block-media-text__media {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .wp-block-media-text__content {
+      grid-column: 1;
+      grid-row: 2;
+    }
+  }
+
+  .wp-block-media-text.partner.is-stacked-on-mobile {
+    .wp-block-media-text__media {
+      left: 0;
+      margin-top: 0;
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "entry": {
+    "main": [
+      "./scripts/main.js",
+      "./styles/main.scss"
+    ],
+    "style-editor": ["./styles/style-editor.scss"]
+  },
+  "publicPath": "/wp-content/themes/as",
+  "devUrl": "http://as.local",
+  "proxyUrl": "https://localhost:10108",
+  "cacheBusting": "[name]_[contenthash]",
+  "watch": [
+    "inc/**/*.php",
+    "parts/*.html",
+    "templates/**/*.php"
+  ]
+}

@@ -1,0 +1,51 @@
+<!-- wp:template-part {"slug":"header","theme":"as","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"fixed","layout":{"type":"constrained"}} -->
+<main id="main-content" class="wp-block-group fixed"><!-- wp:group {"align":"wide","layout":{"type":"constrained"}} -->
+	<div class="wp-block-group alignwide"><!-- wp:query-title {"type":"search","align":"wide","style":{"spacing":{"margin":{"bottom":"var:preset|spacing|m"}}}} /-->
+
+	<!-- wp:query {"queryId":0,"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true,"taxQuery":null,"parents":[]},"enhancedPagination":true,"align":"wide","layout":{"type":"default"}} -->
+	<div class="wp-block-query alignwide"><!-- wp:post-template {"style":{"spacing":{"blockGap":"var:preset|spacing|s"}},"layout":{"type":"grid","columnCount":2}} -->
+	<!-- wp:group {"style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|s","right":"var:preset|spacing|s","bottom":"var:preset|spacing|s","left":"var:preset|spacing|s"}}},"backgroundColor":"tertiary","layout":{"type":"default"}} -->
+	<div class="wp-block-group has-tertiary-background-color has-background" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--s);padding-right:var(--wp--preset--spacing--s);padding-bottom:var(--wp--preset--spacing--s);padding-left:var(--wp--preset--spacing--s)"><!-- wp:post-title {"isLink":true,"style":{"elements":{"link":{"color":{"text":"var:preset|color|secondary"}}}},"textColor":"secondary"} /-->
+
+	<!-- wp:post-excerpt {"moreText":"Lees verder","style":{"spacing":{"margin":{"bottom":"var:preset|spacing|xs"}}}} /--></div>
+	<!-- /wp:group -->
+	<!-- /wp:post-template -->
+
+	<!-- wp:query-no-results -->
+	<!-- wp:paragraph -->
+	<p>Helaas is er niets gevonden. Probeer onderstaande zoekfunctie.</p>
+	<!-- /wp:paragraph -->
+	<!-- /wp:query-no-results -->
+
+	<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"}} -->
+	<!-- wp:query-pagination-previous {"label":"Vorige"} /-->
+
+	<!-- wp:query-pagination-numbers {"midSize":1} /-->
+
+	<!-- wp:query-pagination-next {"label":"Volgende"} /-->
+	<!-- /wp:query-pagination --></div>
+	<!-- /wp:query --></div>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"style":{"spacing":{"margin":{"top":"var:preset|spacing|l"}}},"layout":{"type":"constrained"}} -->
+	<div class="wp-block-group" style="margin-top:var(--wp--preset--spacing--l)"><!-- wp:separator {"className":"is-style-wide"} -->
+	<hr class="wp-block-separator has-alpha-channel-opacity is-style-wide"/>
+	<!-- /wp:separator --></div>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|m"},"padding":{"top":"var:preset|spacing|s","right":"var:preset|spacing|s","bottom":"var:preset|spacing|s","left":"var:preset|spacing|s"}}},"backgroundColor":"tertiary","layout":{"type":"default"}} -->
+	<div class="wp-block-group has-tertiary-background-color has-background" style="margin-bottom:var(--wp--preset--spacing--m);padding-top:var(--wp--preset--spacing--s);padding-right:var(--wp--preset--spacing--s);padding-bottom:var(--wp--preset--spacing--s);padding-left:var(--wp--preset--spacing--s)"><!-- wp:heading {"align":"wide"} -->
+	<h2 class="wp-block-heading alignwide">Niets gevonden?</h2>
+	<!-- /wp:heading -->
+
+	<!-- wp:paragraph -->
+	<p>Niet gevonden waar je naar zocht? Probeer dan onderstaande zoekfunctie.</p>
+	<!-- /wp:paragraph -->
+
+	<!-- wp:search {"label":"Zoeken","showLabel":true,"placeholder":"Type hier je zoekopdracht","width":100,"widthUnit":"%","buttonText":"Zoeken","buttonUseIcon":true,"align":"center","fontSize":"medium"} /--></div>
+	<!-- /wp:group --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","theme":"as","tagName":"footer"} /-->

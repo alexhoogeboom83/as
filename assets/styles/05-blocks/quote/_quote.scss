@@ -1,0 +1,30 @@
+blockquote.wp-block-quote {
+  position: relative;
+  margin: 5rem 0;
+  border-left: 2px solid var(--wp--preset--color--primary);
+  max-width: calc(0.7 * var(--wp--style--global--content-size));
+  padding-left: 70px;
+
+  &::before {
+    content: "“";
+    font-weight: 300;
+    position: absolute;
+    top: -1rem;
+    left: 40px;
+    font-size: 4rem;
+  }
+
+  p {
+    margin-top: 0;
+    position: relative;
+    font-weight: 300;
+  }
+
+  cite {
+    text-transform: none;
+    font-weight: 400;
+    font-size: var(--wp--preset--font-size--small);
+    display: inline-block;
+    line-height: var(--wp--preset--font-size--small);
+  }
+}

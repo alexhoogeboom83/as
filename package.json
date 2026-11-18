@@ -1,0 +1,104 @@
+{
+  "name": "indrukwekkend",
+  "version": "1.0.0",
+  "author": "Indrukwekkend",
+  "homepage": "https://indrukwekkend.nl",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "build": "webpack --mode=production --progress --config assets/build/webpack.config.js",
+    "build:production": "webpack --mode=production --progress --config assets/build/webpack.config.js",
+    "build:dev": "webpack --mode=development --progress --config assets/build/webpack.config.js",
+    "build:profile": "webpack --progress --profile --json --config assets/build/webpack.config.js",
+    "start": "webpack --watch --config assets/build/webpack.config.js",
+    "rmdist": "rimraf dist",
+    "lint": "npm run -s lint:scripts && npm run -s lint:styles",
+    "lint:scripts": "eslint assets/scripts assets/build"
+  },
+  "eslintConfig": {
+    "extends": "react-app",
+    "parserOptions": {
+      "ecmaVersion": 2022,
+      "sourceType": "module"
+    }
+  },
+  "browserslist": {
+    "production": [
+      "last 2 Chrome versions",
+      "last 2 Firefox versions",
+      "last 2 Safari versions",
+      "last 2 Edge versions"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "engines": {
+    "node": "*"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.28.3",
+    "@babel/plugin-syntax-flow": "^7.14.5",
+    "@babel/plugin-transform-react-jsx": "^7.14.9",
+    "@babel/preset-env": "^7.28.3",
+    "@soda/friendly-errors-webpack-plugin": "*",
+    "autoprefixer": "*",
+    "babel-loader": "^10.0.0",
+    "browser-sync": "^2",
+    "browser-sync-webpack-plugin": "2.3.0",
+    "bs-html-injector": "*",
+    "buble": "*",
+    "buble-loader": "*",
+    "clean-webpack-plugin": "*",
+    "copy-webpack-plugin": "*",
+    "core-js": "^3.45.0",
+    "css-loader": "*",
+    "cssnano": "*",
+    "eslint": "^8.50.0",
+    "eslint-config-react-app": "*",
+    "eslint-plugin-import": "*",
+    "eslint-webpack-plugin": "*",
+    "file-loader": "*",
+    "imagemin-mozjpeg": "*",
+    "imagemin-webpack-plugin": "*",
+    "import-glob": "*",
+    "mini-css-extract-plugin": "*",
+    "null-loader": "^4.0.1",
+    "postcss": "*",
+    "postcss-loader": "*",
+    "postcss-safe-parser": "*",
+    "resolve-url-loader": "*",
+    "rimraf": "^4.0.0",
+    "sass": "*",
+    "sass-loader": "*",
+    "style-loader": "*",
+    "stylelint": "^16.10.0",
+    "stylelint-config-standard": "*",
+    "stylelint-scss": "^6.8.1",
+    "stylelint-webpack-plugin": "*",
+    "ttf2woff2": "^8.0.1",
+    "typescript": "^4.9.5",
+    "url-loader": "*",
+    "webpack": "^5.101.3",
+    "webpack-assets-manifest": "^6.2.2",
+    "webpack-bundle-analyzer": "^4.10.2",
+    "webpack-cli": "^6.0.1",
+    "webpack-dev-middleware": "*",
+    "webpack-hot-middleware": "*",
+    "webpack-merge": "*",
+    "yargs": "*"
+  },
+  "dependencies": {
+    "@popperjs/core": "*",
+    "gsap": "^3.13.0",
+    "hamburgers": "*",
+    "lodash": "*",
+    "rfs": "*",
+    "swiper": "^11.2.10"
+  },
+  "resolutions": {
+    "argparse": "^2.0.1"
+  }
+}

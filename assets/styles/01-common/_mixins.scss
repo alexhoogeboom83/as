@@ -1,0 +1,358 @@
+/**
+ * Button style
+ */
+
+@mixin button-style-basic() {
+  display: inline-flex;
+  gap: 0.7em;
+  border-color: currentColor;
+}
+
+@mixin button-style-outline() {
+  background-color: inherit !important;
+  display: inline-flex;
+  gap: 0.7em;
+  border-color: currentColor;
+}
+
+@mixin decoration-bar($color) {
+  height: 50px;
+  width: 436px;
+  border-radius: 25px;
+  background-color: $color;
+  display: block;
+  position: absolute;
+  transform-origin: 0% 100%;
+}
+
+@mixin plusMinus($width, $lineWidth, $color) {
+  box-sizing: border-box;
+  transition: transform 0.3s;
+  width: $width;
+  height: $width;
+  border-radius: 4px;
+  transform: rotate(180deg);
+  position: relative;
+
+  &::before {
+    content: "";
+    display: block;
+    width: $width;
+    height: 0;
+    border-top: solid $lineWidth/2 $color;
+    border-bottom: solid $lineWidth/2 $color;
+    border-radius: 4px;
+    position: absolute;
+    bottom: $width / 2 - $lineWidth/2;
+    transform: rotate(90deg);
+    transition: width 0.3s;
+  }
+
+  &::after {
+    content: "";
+    display: block;
+    width: $width;
+    border-radius: 4px;
+    height: 0;
+    border-top: solid $lineWidth/2 $color;
+    border-bottom: solid $lineWidth/2 $color;
+    position: absolute;
+    bottom: $width / 2 - $lineWidth/2;
+  }
+
+  li.open & {
+    transform: rotate(0deg);
+
+    &::before {
+      content: "";
+      display: block;
+      width: 0;
+      height: 0;
+      border-bottom: solid $lineWidth $color;
+      position: absolute;
+      bottom: $width / 2 - $lineWidth/2;
+      transform: rotate(90deg);
+    }
+  }
+}
+
+/**
+ * Required Variables
+ */
+
+$breakpoint_sm: 482px;
+$breakpoint_md: 782px;
+$breakpoint_lg: 960px;
+$breakpoint_xl: 1024px;
+$breakpoint_xxl: 1200px;
+$max_content_width: 1240px;
+
+/**
+ * Responsive breakpoints mixin
+ * gebruik: @include media(mobile-only) { }
+ */
+
+// Mixins definitie
+
+@mixin media($res) {
+  @if mobile-only == $res {
+    @media only screen and (max-width: #{$breakpoint_sm - 1}) {
+      @content;
+    }
+  }
+
+  @if mobile == $res {
+    @media only screen and (min-width: #{$breakpoint_sm}) {
+      @content;
+    }
+  }
+
+  @if tablet-only == $res {
+    @media only screen and (max-width: #{$breakpoint_md - 1}) {
+      @content;
+    }
+  }
+
+  @if tablet == $res {
+    @media only screen and (min-width: #{$breakpoint_md}) {
+      @content;
+    }
+  }
+
+  @if laptop-only == $res {
+    @media only screen and (max-width: #{$breakpoint_lg - 1}) {
+      @content;
+    }
+  }
+
+  @if laptop == $res {
+    @media only screen and (min-width: #{$breakpoint_lg}) {
+      @content;
+    }
+  }
+
+  @if desktop-only == $res {
+    @media only screen and (max-width: #{$breakpoint_xl - 1}) {
+      @content;
+    }
+  }
+
+  @if desktop == $res {
+    @media only screen and (min-width: #{$breakpoint_xl}) {
+      @content;
+    }
+  }
+
+  @if wide-only == $res {
+    @media only screen and (max-width: #{$breakpoint_xxl - 1}) {
+      @content;
+    }
+  }
+
+  @if wide == $res {
+    @media only screen and (min-width: #{$breakpoint_xxl}) {
+      @content;
+    }
+  }
+}
+
+
+@mixin cards() {
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  position: relative;
+  transition: all 0.2s ease-in-out;
+  min-width: 100%;
+
+  // gebruik van after om effect te animeren
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    box-shadow: -15px 20px 21px rgb(0, 0, 0 / 10%);
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+    z-index: -1;
+  }
+
+  //Content zonder content blok en footer (in post Queries van WP)
+  h3,
+  h2 {
+    color: var(--wp--preset--color--primary);
+    line-height: 1.1em;
+    font-size: var(--wp--preset--font-size--large);
+    font-weight: 300;
+    padding-left: var(--wp--preset--spacing--s);
+    padding-right: var(--wp--preset--spacing--s);
+
+    a {
+      text-decoration: none;
+      color: currentColor;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+      }
+    }
+  }
+
+  figure {
+    margin: 0;
+    border-bottom: 4px solid var(--wp--preset--color--secondary);
+
+    img {
+      width: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .wp-block-post-excerpt {
+    margin-left: var(--wp--preset--spacing--s);
+    margin-right: var(--wp--preset--spacing--s);
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    margin-top: 0;
+
+    p {
+      margin-top: 0;
+    }
+  }
+
+  a.wp-block-read-more,
+  a.overlay {
+    padding-bottom: calc(0.6 * var(--wp--preset--spacing--s));
+    color: var(--wp--preset--color--primary);
+    font-weight: 700;
+    display: block;
+
+    @include button-after();
+  }
+
+  .card-content {
+    display: grid;
+    position: relative;
+    grid-gap: 0;
+    align-content: space-between;
+    height: 100%;
+    width: 100%;
+
+    &__icon {
+      display: flex;
+      justify-content: center;
+      padding: 20px 0 0;
+      font-size: 65px;
+      color: var(--wp--preset--color--primary);
+    }
+
+    &__post-title {
+      align-items: center;
+      padding: 0 30px;
+
+      p {
+        color: currentColor;
+        font-weight: bold;
+        line-height: 1em;
+      }
+
+      h3 {
+        padding: 0;
+        font-size: var(--wp--preset--font-size--large);
+        margin-top: 1.5rem;
+        margin-bottom: 0.5rem;
+      }
+    }
+
+    &__post-excerpt {
+      padding: 0 30px;
+
+      p {
+        color: currentColor;
+        margin-bottom: 0;
+      }
+    }
+
+    &.has-thumbnail {
+      --base: #fef1f1;
+      --bg-blend: darken;
+      --blur: 0;
+      --fg-blend: screen;
+      --foreground: #450909;
+
+      .card-content__post-title {
+        border-bottom: none;
+        align-items: center;
+      }
+
+      .thumbnail {
+        grid-row: 1;
+        grid-column: 1;
+        position: relative;
+
+        img {
+          width: 100%;
+          object-fit: cover;
+        }
+      }
+    }
+  }
+
+  &:hover {
+    transform: translate(-5px, -5px);
+
+    &::after {
+      opacity: 1;
+    }
+
+    .card-content.has-thumbnail {
+      .thumbnail {
+        img {
+          filter: none;
+        }
+
+        &::before {
+          background-color: transparent;
+        }
+      }
+    }
+  }
+}
+
+@mixin card-switch() {
+  background: var(--wp--preset--color--contrast);
+  color: var(--wp--preset--color--base);
+
+  .card-content {
+    &__icon {
+      color: currentColor;
+    }
+  }
+}
+
+@mixin card-figure() {
+  margin: 0;
+  border-bottom: none;
+  max-width: 100%;
+
+  img {
+    width: 100%;
+    object-fit: cover;
+    border-top-left-radius: var(--wp--custom--button--radius);
+    border-top-right-radius: var(--wp--custom--button--radius);
+  }
+}
+
+@mixin button-after() {
+  &::after {
+    content: "\f054";
+    display: none;
+    font-family: "Font Awesome 6 Pro", sans-serif;
+    width: 20px;
+    float: right;
+    font-weight: normal;
+  }
+}

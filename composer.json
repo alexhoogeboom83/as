@@ -1,0 +1,18 @@
+{
+    "name": "indrukwekkend/as",
+    "description": "WordPress default theme for Digitall inclusive.",
+    "keywords": ["wordpress", "Themes"],
+    "homepage": "https://github.com/indrukwekkend/as",
+    "license": "MIT",
+    "authors": [
+        {
+        "name": "Indrukwekkend",
+        "email": "web@indrukwekkend.nl",
+        "homepage": "https://indrukwekkend.nl"
+        }
+    ],
+    "type": "wordpress-theme",
+    "require": {
+        "php": ">=8.0"
+    }
+}

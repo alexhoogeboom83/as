@@ -1,0 +1,31 @@
+@use "../01-common/mixins";
+
+.search-results {
+  .wp-block-query {
+    ul {
+      li {
+        display: flex;
+        flex-direction: column;
+        background-color: var(--wp--preset--color--tertiary);
+        border-radius: 15px;
+        padding: var(--wp--preset--spacing--s);
+        position: relative;
+
+        .wp-block-button {
+          margin-top: auto !important;
+          position: initial;
+
+          a.wp-block-button__link {
+            &::before {
+              content: "";
+              inset: 0;
+              position: absolute;
+              z-index: 1;
+              display: block;
+            }
+          }
+        }
+      }
+    }
+  }
+}

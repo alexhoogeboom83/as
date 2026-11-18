@@ -1,0 +1,141 @@
+@use "../../01-common/mixins";
+
+.wp-block-query {
+  height: 100%;
+  position: relative;
+  flex-direction: row;
+
+  .wp-block-post-template {
+    align-items: stretch;
+
+    .wp-block-group {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wp-block-post {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+
+      p.plaats {
+        margin: 0;
+        margin-bottom: var(--wp--preset--spacing--m);
+      }
+
+      .wp-block-read-more {
+        margin-top: auto;
+        display: inline-flex;
+        gap: 0.7em;
+        transition: background-color .7s ease,border-color .7s ease,border-radius .4s ease;
+        font-weight: 600;
+        letter-spacing: inherit;
+        line-height: var(--wp--custom--typography--line-height--small);
+        padding: 0.667em 1.33em;
+        border-radius: var(--wp--custom--button--radius);
+        border: solid 2px var(--wp--preset--color--novenair);
+        align-items: center;
+
+        &.has-undecenair-background-color {
+          border-color: var(--wp--preset--color--undecenair);
+        }
+
+        &:hover {
+          background: var(--wp--preset--color--contrast) !important;
+          color: var(--wp--preset--color--base);
+          border-color: var(--wp--preset--color--contrast);
+          border-radius: 0;
+
+          &::after {
+            filter: brightness(0) invert(1);
+          }
+        }
+
+        &::before {
+          content: "";
+          inset: 0;
+          position: absolute;
+          z-index: 1;
+          display: block;
+        }
+
+        &::after {
+          background: var(--wp--custom--images--pijl) no-repeat;
+          content: "";
+          display: block;
+          height: 13px;
+          width: 13px;
+        }
+      }
+    }
+
+    .wp-block-post-title {
+      flex: 0 0 auto;
+      margin-bottom: var(--wp--preset--spacing--xxs);
+    }
+
+    .wp-block-read-more {
+      margin-top: auto;
+    }
+
+    .wp-block-post-excerpt {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
+      margin: 0;
+    }
+
+    .wp-block-post-excerpt__excerpt {
+      flex: 0 0 auto;
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+
+    .wp-block-post-excerpt__more-text {
+      margin-top: auto;
+      padding-top: var(--wp--preset--spacing--xs);
+
+      a.wp-block-post-excerpt__more-link {
+        &::before {
+          content: "";
+          inset: 0;
+          position: absolute;
+          z-index: 1;
+          display: block;
+        }
+      }
+    }
+  }
+
+  &.nieuws {
+    ul.wp-block-post-template {
+      display: flex;
+      gap: var(--wp--preset--spacing--l);
+
+      li.post {
+        position: relative;
+
+        &:not(:last-child)::after {
+          content: "";
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          right: calc(var(--wp--preset--spacing--l) / -2);
+          width: 2px;
+          background-color: var(--wp--preset--color--contrast);
+        }
+      }
+    }
+  }
+}
+
+/* Match core columns: stack to 1 column below tablet (max-width: 781px). */
+@include mixins.media(tablet-only) {
+  .wp-block-query {
+    .wp-block-post-template {
+      flex-direction: column;
+    }
+  }
+}

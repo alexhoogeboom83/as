@@ -1,0 +1,100 @@
+@use "../01-common/mixins";
+
+html {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+}
+
+a,
+button,
+input,
+select,
+textarea,
+[tabindex]:not([tabindex="-1"]) {
+  transition: all 0.4s;
+
+  &:focus-visible {
+    outline: 3px solid var(--wp--preset--color--secondary);
+    outline-offset: 3px;
+  }
+}
+
+::selection {
+  color: var(--wp--preset--color--base);
+  background: var(--wp--preset--color--contrast);
+}
+
+.hidden-desktop {
+  @include mixins.media(tablet) {
+    display: none !important;
+  }
+}
+
+.hidden-tablet {
+  @include mixins.media(desktop-only) {
+    display: none !important;
+  }
+}
+
+.hidden-mobile {
+  @include mixins.media(tablet-only) {
+    display: none !important;
+  }
+}
+
+.wp-site-blocks {
+  padding: 0;
+
+  main {
+    margin: 0;
+
+    .wp-block-post-content {
+      margin: 0;
+    }
+  }  
+}
+
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  margin: 0;
+}
+
+/* Firefox */
+input[type="number"] {
+  appearance: textfield;
+}
+
+p.has-colossal-font-size,
+p.has-huge-font-size,
+p.has-x-large-font-size,
+p.has-large-size {
+  line-height: var(--wp--custom--typography--line-height--small) !important;
+}
+
+.rank-math-breadcrumb {
+  p {
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

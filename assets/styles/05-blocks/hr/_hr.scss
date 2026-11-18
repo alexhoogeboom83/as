@@ -1,0 +1,65 @@
+@use "../../01-common/mixins";
+
+figure.wp-block-image.is-style-seperator {
+  display: flex;
+  align-items: center;
+  gap: var(--wp--preset--spacing--m);
+
+  > img {
+    opacity: 0;
+    transform: scale(0.4);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  &::before,
+  &::after {
+    content: '';
+    display: block;
+    height: 1px;
+    background-color: var(--wp--preset--color--primary);
+    flex: 1 1 auto;
+    min-width: 20px;
+    transform: scaleX(0);
+  }
+
+  &::before {
+    transform-origin: right center;
+  }
+
+  &::after {
+    transform-origin: left center;
+  }
+
+  &.is-logo-inview {
+    > img {
+      opacity: 1;
+      transform: scale(0.7);
+    }
+  }
+
+  &.is-lines-inview {
+    &::before,
+    &::after {
+      transform: scaleX(1);
+      transition: transform 1.2s cubic-bezier(.2, .8, .2, 1);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  figure.wp-block-image.is-style-seperator {
+    > img {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    &::before,
+    &::after {
+      transform: none;
+      transition: none;
+    }
+  }
+}
