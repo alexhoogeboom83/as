@@ -112,6 +112,7 @@ async function initDiLogoSwap() {
 
 export function initAnimations() {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   if (prefersReducedMotion) {
     return;
   }

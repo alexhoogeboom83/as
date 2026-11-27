@@ -1,0 +1,62 @@
+.programma-gegevens {
+  display: grid;
+  gap: var(--wp--preset--spacing--s);
+  margin-top: var(--wp--preset--spacing--m);
+}
+
+.programma-gegevens__feiten {
+  display: grid;
+  gap: var(--wp--preset--spacing--s);
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  margin: 0;
+}
+
+.programma-gegevens__feit {
+  margin: 0;
+}
+
+.programma-gegevens__feit dt {
+  font-weight: 600;
+}
+
+.programma-gegevens__feit dd {
+  margin: 0.25rem 0 0;
+}
+
+.programma-gegevens__prijs-oud {
+  margin-right: 0.4rem;
+  text-decoration: line-through;
+}
+
+.programma-gegevens__prijs-actie {
+  font-weight: 600;
+}
+
+.programma-gegevens__prijs-tot {
+  display: block;
+}
+
+.programma-gegevens__datums ul,
+.programma-gegevens__verwachtingen ul {
+  margin-bottom: 0;
+}
+
+.programma-gegevens__bijzonderheden p {
+  margin: 0;
+}
+
+.programma-case-study {
+  display: grid;
+  gap: var(--wp--preset--spacing--s);
+  margin-top: var(--wp--preset--spacing--m);
+}
+
+.programma-case-study__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.programma-case-study p {
+  margin: 0;
+}

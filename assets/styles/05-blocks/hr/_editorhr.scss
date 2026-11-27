@@ -1,10 +1,12 @@
-figure.wp-block-image.is-style-seperator {
-  > img {
+.editor-styles-wrapper hr.wp-block-separator:not(.is-style-dots) {
+  &::before {
     opacity: 1;
+    transform: translate(-50%, -50%);
+    transition: none;
   }
 
-  &::before,
   &::after {
-    transform: scaleX(1) !important;
+    clip-path: none;
+    transition: none;
   }
 }

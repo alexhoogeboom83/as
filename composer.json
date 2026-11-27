@@ -1,14 +1,14 @@
 {
-    "name": "indrukwekkend/as",
-    "description": "WordPress default theme for Digitall inclusive.",
+    "name": "alexhoogeboom/as",
+    "description": "WordPress default theme for AS.",
     "keywords": ["wordpress", "Themes"],
-    "homepage": "https://github.com/indrukwekkend/as",
+    "homepage": "https://github.com/alexhoogeboom/as",
     "license": "MIT",
     "authors": [
         {
-        "name": "Indrukwekkend",
-        "email": "web@indrukwekkend.nl",
-        "homepage": "https://indrukwekkend.nl"
+        "name": "AS",
+        "email": "alexhoogeboom@hotmail.com",
+        "homepage": "https://adviesbureausmaragd.nl"
         }
     ],
     "type": "wordpress-theme",

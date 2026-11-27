@@ -12,13 +12,13 @@ array_map(function ($file) use ($sage_error) {
 	if (!locate_template($file, true, true)) {
 		$sage_error(
     sprintf(
-        __( 'Error locating <code>%s</code> for inclusion.', 'indrukwekkend' ),
+        __( 'Error locating <code>%s</code> for inclusion.', 'as' ),
         $file
     ),
-    __( 'File not found', 'indrukwekkend' )
+    __( 'File not found', 'as' )
 );
 	}
-}, [ 'setup', 'acf', 'cpt', 'filters', 'block-styles', 'custom-templates', 'shortcodes', 'images']);
+}, [ 'setup', 'acf', 'cpt', 'programma', 'case-study', 'ervaring', 'aankondiging', 'filters', 'disable', 'block-styles', 'custom-templates', 'shortcodes', 'images']);
 
 // Custom login screen
 function qot_login() {

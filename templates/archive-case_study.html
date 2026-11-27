@@ -1,0 +1,42 @@
+<!-- wp:template-part {"slug":"header","theme":"as","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","layout":{"inherit":true}} -->
+<main id="main-content" class="wp-block-group fixed">
+	<!-- wp:spacer {"height":"25px"} -->
+	<div style="height:25px" aria-hidden="true" class="wp-block-spacer"></div>
+	<!-- /wp:spacer -->
+
+	<!-- wp:query-title {"type":"archive"} /-->
+
+	<!-- wp:spacer {"height":"25px"} -->
+	<div style="height:25px" aria-hidden="true" class="wp-block-spacer"></div>
+	<!-- /wp:spacer -->
+
+	<!-- wp:query {"align":"wide","query":{"postType":"case_study","perPage":12}} -->
+	<div class="wp-block-query alignwide">
+		<!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
+			<!-- wp:shortcode -->
+			[case-klant deel="kaart"]
+			<!-- /wp:shortcode -->
+			<!-- wp:post-title {"isLink":true} /-->
+			<!-- wp:post-excerpt {"excerptLength":27} /-->
+			<!-- wp:group {"className":"footer","layout":{"type":"constrained","justifyContent":"left"}} -->
+			<div class="wp-block-group footer"><!-- wp:read-more {"content":"Lees meer"} /--></div>
+			<!-- /wp:group -->
+		<!-- /wp:post-template -->
+
+		<!-- wp:query-pagination {"paginationArrow":"arrow","showLabel":false} -->
+			<!-- wp:query-pagination-previous /-->
+			<!-- wp:query-pagination-numbers /-->
+			<!-- wp:query-pagination-next /-->
+		<!-- /wp:query-pagination -->
+	</div>
+	<!-- /wp:query -->
+
+	<!-- wp:spacer {"height":"25px"} -->
+	<div style="height:25px" aria-hidden="true" class="wp-block-spacer"></div>
+	<!-- /wp:spacer -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","theme":"as","tagName":"footer","className":"site-footer"} /-->

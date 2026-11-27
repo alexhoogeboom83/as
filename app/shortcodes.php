@@ -68,7 +68,7 @@ function sub_pagina_att($atts) {
 
 add_shortcode('sub-paginas', 'sub_pagina_att');
 
-function indrukwekkend_header_menu_shortcode($atts) {
+function as_header_menu_shortcode($atts) {
   $atts = shortcode_atts(
     array(
       'location' => '',
@@ -124,4 +124,4 @@ function indrukwekkend_header_menu_shortcode($atts) {
   );
 }
 
-add_shortcode('header-menu', 'indrukwekkend_header_menu_shortcode');
+add_shortcode('header-menu', 'as_header_menu_shortcode');

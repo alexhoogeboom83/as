@@ -1,0 +1,20 @@
+.case-klant {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-block: var(--wp--preset--spacing--s);
+}
+
+.case-klant img {
+  width: 6rem;
+  height: 6rem;
+  object-fit: cover;
+}
+
+.case-klant p {
+  margin: 0;
+}
+
+.case-klant__naam {
+  font-weight: 600;
+}

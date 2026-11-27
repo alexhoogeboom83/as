@@ -1,5 +1,60 @@
 @use "../../01-common/mixins";
 
+.gform_wrapper.gform-theme {
+  --gf-color-primary: var(--wp--preset--color--secondary) !important;
+  --gf-color-primary-rgb: 60, 161, 42 !important;
+  --gf-color-primary-contrast: var(--wp--preset--color--contrast) !important;
+  --gf-color-primary-contrast-rgb: 59, 59, 59 !important;
+  --gf-color-primary-darker: var(--wp--preset--color--primary) !important;
+  --gf-color-primary-lighter: var(--wp--preset--color--secondary) !important;
+  --gf-color-in-ctrl: var(--wp--preset--color--base) !important;
+  --gf-color-in-ctrl-contrast: var(--wp--preset--color--contrast) !important;
+  --gf-font-family-base: var(--wp--preset--font-family--body-font) !important;
+  --gf-font-size-secondary: var(--wp--preset--font-size--medium) !important;
+  --gf-font-size-primary: var(--wp--preset--font-size--small) !important;
+  --gf-line-height-secondary: var(--wp--custom--typography--line-height--large) !important;
+  --gf-ctrl-label-font-family-primary: var(--wp--preset--font-family--body-font) !important;
+  --gf-ctrl-label-font-size-primary: var(--wp--preset--font-size--medium) !important;
+  --gf-ctrl-label-font-size-secondary: var(--wp--preset--font-size--small) !important;
+  --gf-ctrl-label-color-primary: var(--wp--preset--color--contrast) !important;
+  --gf-ctrl-border-color: #b5b5b5 !important;
+  --gf-ctrl-border-color-focus: var(--wp--preset--color--secondary) !important;
+  --gf-radius: 10px !important;
+  --gf-ctrl-btn-font-family: var(--wp--preset--font-family--body-font) !important;
+  --gf-ctrl-btn-font-size: var(--wp--preset--font-size--button) !important;
+  --gf-ctrl-btn-font-size-md: var(--wp--preset--font-size--button) !important;
+  --gf-ctrl-btn-font-weight: 600 !important;
+  --gf-ctrl-btn-line-height: var(--wp--custom--typography--line-height--small) !important;
+  --gf-ctrl-btn-radius: var(--wp--custom--button--radius) !important;
+  --gf-ctrl-btn-padding-x-md: 1.33em !important;
+  --gf-ctrl-btn-padding-y: 0.667em !important;
+  --gf-ctrl-btn-bg-color-primary: var(--wp--preset--color--secondary) !important;
+  --gf-ctrl-btn-color-primary: var(--wp--preset--color--contrast) !important;
+  --gf-ctrl-btn-border-color-primary: var(--wp--preset--color--secondary) !important;
+  --gf-ctrl-btn-border-width-primary: 2px !important;
+  --gf-ctrl-btn-bg-color-hover-primary: var(--wp--preset--color--contrast) !important;
+  --gf-ctrl-btn-bg-color-focus-primary: var(--wp--preset--color--contrast) !important;
+  --gf-ctrl-btn-color-hover-primary: var(--wp--preset--color--base) !important;
+  --gf-ctrl-btn-color-focus-primary: var(--wp--preset--color--base) !important;
+  --gf-ctrl-btn-border-color-hover-primary: var(--wp--preset--color--contrast) !important;
+  --gf-ctrl-btn-border-color-focus-primary: var(--wp--preset--color--contrast) !important;
+  --gf-ctrl-btn-bg-color-secondary: transparent !important;
+  --gf-ctrl-btn-color-secondary: var(--wp--preset--color--contrast) !important;
+  --gf-ctrl-btn-border-color-secondary: var(--wp--preset--color--contrast) !important;
+  --gf-ctrl-btn-border-width-secondary: 2px !important;
+
+  .gform_button,
+  .gform_next_button {
+    &::after {
+      background: var(--wp--custom--images--pijl) no-repeat;
+      width: 13px;
+      height: 13px;
+      content: "";
+      display: block;
+    }
+  }
+}
+
 .gform_wrapper.gravity-theme {
   .gform_validation_errors {
     border-radius: 0;

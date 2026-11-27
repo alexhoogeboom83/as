@@ -20,7 +20,7 @@ namespace App;
               ) ),
 
               array( 'core/paragraph', array(
-                'content' => '<strong>Heb je vragen? </strong><br><strong>Neem contact op met een expert!&nbsp;</strong><br><strong><a href="tel:0800 0200431">0800 0200431</a></strong>'
+                'content' => '<strong>Heb je vragen?'
               ) ),
 						) ),
 						array( 'core/column', array(), array(
@@ -30,13 +30,13 @@ namespace App;
 			) ),
 			array( 'core/column', array(), array(
 					array( 'core/paragraph', array(
-							'content' => 'Vul het formulier in en ontdek wat Intercel jou te bieden heeft.'
+							'content' => 'Vul het formulier in en ontdek wat AS jou te bieden heeft.'
 					) ),
           array( 'gravityforms/form', array(
               'formId' => 2,
               'title' => false,
           ) ),
-          array( 'indrukwekkend/pdf-koppeling', array() ),
+          array( 'as/pdf-koppeling', array() ),
 			) ),
 		) ),
 	);

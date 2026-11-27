@@ -72,7 +72,9 @@
                 "uncheck": "url('/wp-content/themes/as/dist/images/nocheck.svg')",
                 "search": "url('/wp-content/themes/as/dist/images/search.svg')",
                 "sluiten": "url('/wp-content/themes/as/dist/images/sluiten.svg')",
-                "logo": "url('/wp-content/themes/as/dist/images/logo.png')"
+                "logo": "url('/wp-content/themes/as/dist/images/logo.png')",
+                "smaragd": "url('/wp-content/themes/as/dist/images/smaragd.svg')",
+                "pijl": "url('/wp-content/themes/as/dist/images/pijl.svg')"
             },
             "typography": {
                 "line-height": {
@@ -167,6 +169,11 @@
                 }
             ],
             "fontSizes": [
+                {
+                    "name": "X-Small",
+                    "size": "clamp(0.875rem, 0.786rem + 0.238vw, 1rem)",
+                    "slug": "x-small"
+                },
                 {
                     "name": "Small",
                     "size": "clamp(1rem, 0.911rem + 0.238vw, 1.125rem)",

@@ -29,8 +29,8 @@ function themeslug_template_part_areas( array $areas ) {
 	$areas[] = array(
 		'area'        => 'sidebar',
 		'area_tag'    => 'section',
-		'label'       => __( 'Sidebar', 'indrukwekkend' ),
-		'description' => __( 'Custom description', 'indrukwekkend' ),
+		'label'       => __( 'Sidebar', 'as' ),
+		'description' => __( 'Custom description', 'as' ),
 		'icon'        => 'layout'
 	);
 
@@ -52,21 +52,6 @@ function as_plain_term_links(array $links): array
 }
 
 /**
- * Organisatietype / specialisaties: plain text on archives/listings; keep links on single.
- */
-function as_strip_term_links(array $links): array
-{
-	if (is_singular('keurmerkhouder')) {
-		return $links;
-	}
-
-	return as_plain_term_links($links);
-}
-
-add_filter('term_links-organisatietype', 'as_strip_term_links');
-add_filter('term_links-specialisaties', 'as_strip_term_links');
-
-/**
  * Categories: plain text on blog/listings; keep links on single posts.
  */
 add_filter('term_links-category', static function (array $links): array {
@@ -76,78 +61,6 @@ add_filter('term_links-category', static function (array $links): array {
 
 	return as_plain_term_links($links);
 });
-
-/**
- * Rank Math breadcrumbs for keurmerkhouder taxonomies and overview pages:
- * Home › Keurmerkhouders › Specialisaties|Organisatietypes › Term
- */
-add_filter('rank_math/frontend/breadcrumb/items', static function (array $crumbs, $class): array {
-	$map = [
-		'specialisaties' => __('Specialisaties', 'indrukwekkend'),
-		'organisatietype' => __('Organisatietype', 'indrukwekkend'),
-	];
-
-	$home = !empty($crumbs[0])
-		? $crumbs[0]
-		: [__('Home', 'indrukwekkend'), home_url('/')];
-
-	$archive = get_post_type_archive_link('keurmerkhouder');
-	$keurmerkhouders = [__('Keurmerkhouders', 'indrukwekkend'), $archive ?: ''];
-
-	$overview_taxonomy = function_exists('App\\get_keurmerkhouder_tax_overview_taxonomy')
-		? \App\get_keurmerkhouder_tax_overview_taxonomy()
-		: '';
-
-	if ($overview_taxonomy !== '' && isset($map[$overview_taxonomy])) {
-		return [
-			$home,
-			$keurmerkhouders,
-			[$map[$overview_taxonomy], ''],
-		];
-	}
-
-	$taxonomy = null;
-	$tax_label = null;
-	foreach ($map as $tax => $label) {
-		if (is_tax($tax)) {
-			$taxonomy = $tax;
-			$tax_label = $label;
-			break;
-		}
-	}
-
-	if (!$taxonomy) {
-		return $crumbs;
-	}
-
-	$term = get_queried_object();
-	if (!$term instanceof \WP_Term) {
-		return $crumbs;
-	}
-
-	$overview_url = function_exists('App\\get_keurmerkhouder_tax_overview_url')
-		? \App\get_keurmerkhouder_tax_overview_url($taxonomy)
-		: '';
-
-	$items = [
-		$home,
-		$keurmerkhouders,
-		[$tax_label, $overview_url],
-	];
-
-	$ancestors = array_reverse(get_ancestors((int) $term->term_id, $taxonomy));
-	foreach ($ancestors as $ancestor_id) {
-		$ancestor = get_term((int) $ancestor_id, $taxonomy);
-		if ($ancestor instanceof \WP_Term) {
-			$link = get_term_link($ancestor);
-			$items[] = [$ancestor->name, is_wp_error($link) ? '' : $link];
-		}
-	}
-
-	$items[] = [$term->name, ''];
-
-	return $items;
-}, 20, 2);
 
 /**
  * Single posts: drop category crumbs (avoids Home › Nieuws › Nieuws › Title).
@@ -237,6 +150,18 @@ add_action('init', static function (): void {
 }, 30);
 
 /**
+ * Drop rewrite rules for the removed Keurmerkhouders CPT and taxonomies.
+ */
+add_action('init', static function (): void {
+	if (get_option('as_keurmerkhouder_removed') === '1') {
+		return;
+	}
+
+	flush_rewrite_rules(false);
+	update_option('as_keurmerkhouder_removed', '1');
+}, 99);
+
+/**
  * 301 /page/N/ → /pagina/N/ (old pagination URLs).
  */
 add_action('template_redirect', static function (): void {
@@ -269,7 +194,8 @@ add_action('template_redirect', static function (): void {
 
 	$reserved = [
 		'nieuws',
-		'keurmerkhouders',
+		'programmas',
+		'case-studies',
 		'wp-admin',
 		'wp-content',
 		'wp-includes',

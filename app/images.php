@@ -1,6 +1,6 @@
 <?php 
 
-namespace indrukwekkendimages;
+namespace asimages;
 add_action( 'init', __NAMESPACE__ . '\add_custom_image_sizes' );
 add_filter( 'image_size_names_choose', __NAMESPACE__ . '\custom_sizes' );
 

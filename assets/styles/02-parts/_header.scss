@@ -54,10 +54,9 @@
 
 .header-menus {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
+  align-items: center;
   justify-content: flex-end;
-  gap: var(--wp--preset--spacing--xs);
+  gap: var(--wp--preset--spacing--xl);
   flex: 1;
 
   nav {
@@ -288,16 +287,51 @@ html.has-modal-open {
 }
 
 header.wp-block-template-part {
+  --logo-height: calc(295px * 375 / 550);
+
 	position: sticky;
   top: 0;
   left: 0;
   width: 100%;
 	z-index: 9999;
 	transition:
-		background-color 0.3s ease,
-    box-shadow 0.3s ease;
+		background-color 0.6s ease,
+    box-shadow 0.6s ease;
 	transform: none;
 	opacity: 1;
+
+  @media (width <= 1023px) {
+    --logo-height: clamp(52px, 12vw, 72px);
+  }
+
+  .header.fixed {
+    transition: padding 0.6s ease;
+  }
+
+  .brand {
+    align-items: flex-start;
+  }
+
+  .wp-block-site-logo .custom-logo-link {
+    display: block;
+    overflow: hidden;
+    height: var(--logo-height);
+    transition: height 0.6s ease;
+  }
+
+  .wp-block-site-logo img.custom-logo {
+    display: block;
+    height: var(--logo-height);
+    width: auto;
+    max-width: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .header.fixed,
+    .wp-block-site-logo .custom-logo-link {
+      transition: none;
+    }
+  }
 
   &.header-hidden {
     transform: none;
@@ -313,26 +347,34 @@ header.wp-block-template-part {
   &.is-scrolled {
     background-color: var(--wp--preset--color--base);
     box-shadow: 0 8px 20px rgb(0 0 0 / 12%);
+
+    .header.fixed {
+      padding-top: var(--wp--preset--spacing--xxs) !important;
+      padding-bottom: var(--wp--preset--spacing--xxs) !important;
+    }
+
+    .wp-block-site-logo {
+      max-width: none;
+
+      .custom-logo-link {
+        height: calc(var(--logo-height) * 165 / 375);
+      }
+    }
   }
 
-  .hamburger {
-    .always-shown {
-      align-items: center;
-      transition: all 0.4s;
+  button.wp-block-navigation__responsive-container-open.always-shown {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
 
-      &:hover {
-        color: var(--wp--preset--color--primary);
-      }
+    &:hover,
+    &:focus-visible {
+      color: var(--wp--preset--color--primary);
+    }
 
-      &:focus-visible {
-        color: var(--wp--preset--color--primary);
-      }
-
-      &::after {
-        content: "Menu";
-        transition: all 0.4s;
-        text-transform: uppercase;
-      }
+    &::after {
+      content: "Menu";
+      font-weight: 600;
     }
   }
 
@@ -860,11 +902,12 @@ header.wp-block-template-part {
         box-shadow: none;
 
         img.custom-logo {
-          height: clamp(52px, 12vw, 72px);
+          height: var(--logo-height);
           width: auto;
-          max-width: 100%;
+          max-width: none;
         }
       }
     }
   }
 }
+

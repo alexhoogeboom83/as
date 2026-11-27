@@ -1,64 +1,73 @@
-@use "../../01-common/mixins";
+hr.wp-block-separator:not(.is-style-dots) {
+  --smaragd-gap: 2.1rem;
 
-figure.wp-block-image.is-style-seperator {
   display: flex;
   align-items: center;
-  gap: var(--wp--preset--spacing--m);
+  justify-content: center;
+  position: relative;
+  height: 3.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--wp--preset--color--primary);
+  opacity: 1;
+  overflow: visible;
 
-  > img {
-    opacity: 0;
-    transform: scale(0.4);
-    transition: opacity 1.2s ease, transform 1.2s ease;
-    display: block;
-    flex-shrink: 0;
-  }
-
-  &::before,
-  &::after {
-    content: '';
-    display: block;
-    height: 1px;
-    background-color: var(--wp--preset--color--primary);
-    flex: 1 1 auto;
-    min-width: 20px;
-    transform: scaleX(0);
+  &.has-alpha-channel-opacity {
+    opacity: 1;
   }
 
   &::before {
-    transform-origin: right center;
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 1;
+    width: 2.55rem;
+    height: 3.5rem;
+    background: var(--wp--custom--images--smaragd) center / contain no-repeat;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.5s ease 0.8s;
   }
 
   &::after {
-    transform-origin: left center;
+    content: "";
+    display: block;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      currentColor 0,
+      currentColor calc(50% - var(--smaragd-gap)),
+      transparent calc(50% - var(--smaragd-gap)),
+      transparent calc(50% + var(--smaragd-gap)),
+      currentColor calc(50% + var(--smaragd-gap)),
+      currentColor 100%
+    );
+    clip-path: inset(0 calc(50% - var(--smaragd-gap)) 0 calc(50% - var(--smaragd-gap)));
+    transition: clip-path 0.8s ease;
   }
 
-  &.is-logo-inview {
-    > img {
+  &.is-inview {
+    &::before {
       opacity: 1;
-      transform: scale(0.7);
     }
-  }
 
-  &.is-lines-inview {
-    &::before,
     &::after {
-      transform: scaleX(1);
-      transition: transform 1.2s cubic-bezier(.2, .8, .2, 1);
+      clip-path: inset(0 0 0 0);
     }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  figure.wp-block-image.is-style-seperator {
-    > img {
+  hr.wp-block-separator:not(.is-style-dots) {
+    &::before {
       opacity: 1;
-      transform: none;
       transition: none;
     }
 
-    &::before,
     &::after {
-      transform: none;
+      clip-path: none;
       transition: none;
     }
   }

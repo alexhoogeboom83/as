@@ -3,7 +3,7 @@
 namespace App;
 add_action('wp_enqueue_scripts', function () {
     $manifest_path = get_template_directory() . '/dist/assets.json';
-    $version = indrukwekkend_get_theme_version();
+    $version = as_get_theme_version();
 
     if (defined('WP_DEBUG') && WP_DEBUG === true) {
         $version = time();
@@ -43,10 +43,6 @@ add_action('wp_enqueue_scripts', function () {
         );
         wp_enqueue_style('theme', get_template_directory_uri() . '/dist/styles/main.css', [], $version);
     }
-
-    if (is_single() && comments_open() && get_option('thread_comments')) {
-        wp_enqueue_script('comment-reply');
-    }
 }, 100);
 
 add_action('wp_head', function () {
@@ -69,8 +65,8 @@ add_action('wp_head', function () {
 add_action('after_setup_theme', function () {
     add_theme_support( 'wp-block-styles' );
     register_nav_menus([
-        'primary_navigation' => __('Primary Navigation', 'indrukwekkend'),
-        'top_navigation' => __('Top Navigation', 'indrukwekkend'),
+        'primary_navigation' => __('Primary Navigation', 'as'),
+        'top_navigation' => __('Top Navigation', 'as'),
     ]);
     add_theme_support( 'responsive-embeds' );
     remove_theme_support( 'core-block-patterns' );
@@ -78,7 +74,7 @@ add_action('after_setup_theme', function () {
 
 add_action('enqueue_block_editor_assets', function () {
     $manifest_path = get_template_directory() . '/dist/assets.json';
-    $version = indrukwekkend_get_theme_version();
+    $version = as_get_theme_version();
 
     if (defined('WP_DEBUG') && WP_DEBUG === true) {
         $version = time();
@@ -114,7 +110,7 @@ add_action('wp_print_styles', function () {
 
 }, 100);
 
-function indrukwekkend_get_theme_version() {
+function as_get_theme_version() {
     $theme_info = wp_get_theme( get_template() );
     return $theme_info->get( 'Version' );
 }

@@ -15,11 +15,3 @@ add_filter(
         return $paths;
     }
 );
-
-function tt3child_register_acf_blocks() {
-    register_block_type( __DIR__ . '/blocks/plaats' );
-}
-
-add_action( 'init', __NAMESPACE__ . '\tt3child_register_acf_blocks' );
-
-?>

@@ -1,8 +1,8 @@
 {
-  "name": "indrukwekkend",
+  "name": "as",
   "version": "1.0.0",
-  "author": "Indrukwekkend",
-  "homepage": "https://indrukwekkend.nl",
+  "author": "AS",
+  "homepage": "https://adviesbureausmaragd.nl",
   "license": "UNLICENSED",
   "private": true,
   "scripts": {

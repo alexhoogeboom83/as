@@ -14,3 +14,15 @@ ul.wp-block-list {
     }
   }
 }
+
+.wp-block-gutsliders-logo-carousel {
+  .swiper {
+    .swiper-wrapper {
+      .swiper-slide {
+        .swiper-container-outer {
+          padding: 5px;
+        }
+      }
+    }
+  }
+}

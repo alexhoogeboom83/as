@@ -1,0 +1,89 @@
+.ervaringen {
+  display: grid;
+  gap: var(--wp--preset--spacing--m);
+}
+
+.ervaring {
+  display: grid;
+  gap: var(--wp--preset--spacing--s);
+  margin: 0;
+  padding: var(--wp--preset--spacing--s);
+  background-color: var(--wp--preset--color--grijs);
+}
+
+.ervaring.heeft-foto {
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  align-items: start;
+}
+
+.ervaring__foto {
+  margin: 0;
+}
+
+.ervaring__img {
+  display: block;
+  width: 7.5rem;
+  height: 7.5rem;
+  object-fit: cover;
+}
+
+.ervaring__titel {
+  margin: 0 0 0.35rem;
+  font-family: var(--wp--preset--font-family--heading-font);
+  font-size: var(--wp--preset--font-size--large);
+  line-height: var(--wp--custom--typography--line-height--small);
+}
+
+.ervaring__tekst p {
+  margin: 0 0 0.75rem;
+}
+
+.ervaring__tekst p:last-child {
+  margin-bottom: 0;
+}
+
+.ervaring__tekst a {
+  color: var(--wp--preset--color--primary);
+}
+
+.ervaring__tekst ul,
+.ervaring__tekst ol {
+  margin: 0 0 0.75rem 1.25rem;
+}
+
+.ervaring__persoon,
+.ervaring__programma {
+  margin: 0.75rem 0 0;
+  font-size: var(--wp--preset--font-size--small);
+}
+
+.ervaring__persoon + .ervaring__programma {
+  margin-top: 0.25rem;
+}
+
+.ervaring__programma a {
+  color: var(--wp--preset--color--primary);
+}
+
+@media (width <= 600px) {
+  .ervaring.heeft-foto {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ervaringen-blok__leeg {
+  margin: 0;
+  padding: var(--wp--preset--spacing--s);
+  background-color: var(--wp--preset--color--grijs);
+}
+
+.ervaringen-blok__regel {
+  margin-top: 0.75rem;
+}
+
+.ervaringen-blok__acties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+}

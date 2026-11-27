@@ -1,5 +1,30 @@
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// GutSlider has no random-order setting. Shuffle logo slides before it starts Swiper.
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.wp-block-gutsliders-logo-carousel').forEach((carousel) => {
+    const swiper = carousel.querySelector('.swiper');
+    const wrapper = swiper && swiper.querySelector('.swiper-wrapper');
+
+    if (!wrapper || swiper.classList.contains('swiper-initialized')) {
+      return;
+    }
+
+    const slides = Array.from(wrapper.children).filter((slide) => slide.classList.contains('swiper-slide'));
+
+    for (let index = slides.length - 1; index > 0; index -= 1) {
+      const swap = Math.floor(Math.random() * (index + 1));
+      const current = slides[index];
+      slides[index] = slides[swap];
+      slides[swap] = current;
+    }
+
+    slides.forEach((slide) => {
+      wrapper.appendChild(slide);
+    });
+  });
+}, true);
+
 // Header style on scroll + sticky offset for is-position-sticky blocks
 document.addEventListener('DOMContentLoaded', () => {
   const header = document.querySelector('header.wp-block-template-part');
@@ -257,6 +282,35 @@ const needsAnimations = () => {
   );
 };
 
+const initSeparatorReveal = () => {
+  const separators = document.querySelectorAll('hr.wp-block-separator:not(.is-style-dots)');
+
+  if (!separators.length || prefersReducedMotion) {
+    return;
+  }
+
+  if (!('IntersectionObserver' in window)) {
+    separators.forEach((separator) => separator.classList.add('is-inview'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) {
+        return;
+      }
+
+      entry.target.classList.add('is-inview');
+      observer.unobserve(entry.target);
+    });
+  }, {
+    rootMargin: '0px 0px -25% 0px',
+    threshold: 0,
+  });
+
+  separators.forEach((separator) => observer.observe(separator));
+};
+
 const bootAnimations = () => {
   if (!needsAnimations()) {
     return;
@@ -270,8 +324,10 @@ const bootAnimations = () => {
 
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', bootAnimations, { once: true });
+  document.addEventListener('DOMContentLoaded', initSeparatorReveal, { once: true });
 } else {
   bootAnimations();
+  initSeparatorReveal();
 }
 
 // Hide filter is no results
